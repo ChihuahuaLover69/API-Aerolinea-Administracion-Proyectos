@@ -1,0 +1,35 @@
+Endpoits:
+
+Usuario - API -> BuscarVuelo(busqueda)
+API - BD -> HacerQuery(query)
+BD - API -> Resultados
+
+Usuario - API -> Reservar(Id, asiento, DatosBancarios)
+API - BD -> VerificarDisponibilidad(Id, asiento)
+BD - API -> disponibilidad
+
+API - Banco -> Transacción(DatosBancarios, contexto)
+Banco - API -> Confirmación
+Banco - Usuario -> Confirmación
+
+API - BD -> EscribirReserva(Id, asiento)
+
+Ejemplo:
+{
+  "Id": 123456,
+  "seat": "A1",
+  "payment": {
+    "method": "card",
+    "amount": 5000
+  }
+}
+
+
+Agente - API -> CancelarReserva(Id)
+
+API - BD -> ObtenerReserva(Id)
+API - Banco -> Reembolso(Id)
+Banco - API -> Confirmación
+
+API - BD -> CancelarReserva(Id)
+API - Agente -> Confirmación
